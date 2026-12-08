@@ -343,7 +343,7 @@ jobs:
             echo "altool reported an upload failure despite a zero exit code."
             exit 1
           fi
-          if ! grep -Eqi "No errors uploading|Successfully uploaded file" "$upload_log"; then
+          if ! grep -Eqi "No errors uploading|Successfully uploaded file|^UPLOAD SUCCEEDED([[:space:]]|$)" "$upload_log"; then
             echo "altool finished without an explicit upload success confirmation."
             exit 1
           fi
